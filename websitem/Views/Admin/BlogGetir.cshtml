@@ -1,0 +1,58 @@
+﻿@model websitem.Models.Siniflar.Blog
+@{
+    ViewBag.Title = "BlogGetir";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        CKEDITOR.config.versionCheck = false;
+        CKEDITOR.replace('editor');
+    });
+</script>
+
+<section class="content-header">
+    <h1>Blog Düzenle</h1>
+</section>
+
+<section class="content">
+    <div class="card card-warning">
+        <div class="card-header">
+            <h3 class="card-title">Blog Yazısını Güncelle</h3>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" action="/Admin/BlogGuncelle">
+            <div class="card-body">
+
+                @Html.HiddenFor(x => x.ID)
+
+                <div class="form-group">
+                    <label>Başlık</label>
+                    @Html.TextBoxFor(x => x.Baslik, new { @class = "form-control" })
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>Mevcut Görsel</label><br />
+                        <img src="@Model.Gorsel" width="150" />
+                    </div>
+                    <div class="col-md-6">
+                        <label>Görseli Değiştir (İstersen)</label>
+                        <input type="file" name="dosya" class="form-control" />
+                    </div>
+                </div>
+                <br />
+
+                <div class="form-group">
+                    <label>İçerik</label>
+                    @Html.TextAreaFor(x => x.Icerik, 10, 40, new { @class = "form-control", @id = "editor" })
+                </div>
+
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-warning">Güncelle</button>
+                <a href="javascript:void(0);" onclick="history.back();" class="btn btn-danger ml-2">Vazgeç</a>
+            </div>
+        </form>
+    </div>
+</section>

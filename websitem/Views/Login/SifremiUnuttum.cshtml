@@ -1,0 +1,58 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>Şifremi Unuttum</title>
+    <link rel="stylesheet" href="/Template/Admin/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="/Template/Admin/dist/css/adminlte.min.css">
+</head>
+<body class="hold-transition login-page">
+    <div class="login-box">
+        <div class="card card-outline card-primary">
+            <div class="card-header text-center">
+                <a href="#" class="h1"><b>Şifre</b>Kurtarma</a>
+            </div>
+            <div class="card-body">
+                <p class="login-box-msg">Mail adresinizi girin, şifrenizi gönderelim.</p>
+
+                <form method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="input-group mb-3">
+                        <input type="email" name="Email" class="form-control" placeholder="Email" required>
+
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-envelope"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (ViewBag.Mesaj != null)
+                    {
+                        <div class="alert alert-success">@ViewBag.Mesaj</div>
+                    }
+                    @if (ViewBag.Hata != null)
+                    {
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle"></i> @ViewBag.Hata
+                        </div>
+                    }
+
+                    <div class="row">
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary btn-block">Şifremi Gönder</button>
+                        </div>
+                    </div>
+                </form>
+                <p class="mt-3 mb-1">
+                    <a href="/Login/Index">Giriş Yap</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

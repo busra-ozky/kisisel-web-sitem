@@ -1,0 +1,96 @@
+﻿<script type="text/javascript">
+    var js = jQuery.noConflict(true);
+    js(document).ready(function () {
+        js('#myTable').DataTable(
+            {
+                "lengthMenu": [[3, 4, 5, 10, 25, 50], [3, 4, 5, 10, 25, 50]],
+                "pageLength": 3,
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/2.3.6/i18n/tr.json"
+                }
+            }
+        );
+    });
+</script>
+
+@using websitem.Models.Siniflar
+@model List<websitem.Models.Siniflar.Iletisim>
+@{
+    ViewBag.Title = "Mesaj Kutusu";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <h1>Mesaj Kutusu</h1>
+    </div>
+</section>
+
+<section class="content">
+    <div class="card card-primary card-outline">
+        <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-inbox text-primary"></i> Gelen Mesajlar</h3>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover" id="myTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 5%"></th>
+                            <th style="width: 20%">Gönderen</th>
+                            <th style="width: 35%">Konu</th>
+                            <th style="width: 15%">Tarih</th>
+                            <th style="width: 25%" class="text-right">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var x in Model)
+                        {
+                            // Okunmamış mesajlar için stil
+                            string stil = (x.Okundu == false) ? "font-weight:bold; color:#000; background-color:#fffdf6;" : "color:#6c757d;";
+
+                            <tr style="@stil">
+                                <td class="text-center">
+                                    @if (x.Okundu == false)
+                                    {
+                                        <i class="fas fa-envelope text-warning" title="Okunmadı"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="far fa-envelope-open text-secondary" title="Okundu"></i>
+                                    }
+                                </td>
+                                <td>@x.AdSoyad</td>
+                                <td>
+                                    @x.Konu
+                                    @if (x.Okundu == false)
+                                    {
+                                        <span class="badge badge-danger right" style="font-size:9px;">YENİ</span>
+                                    }
+                                </td>
+                                <td>@x.Tarih.ToString("dd MMM yyyy")</td>
+                                <td class="text-right">
+                                    <a href="/Admin/IletisimDetay/@x.ID" class="btn btn-info btn-sm" title="Mesajı Oku">
+                                        <i class="fas fa-folder-open"></i> Oku
+                                    </a>
+
+                                    @if (x.Okundu == true)
+                                    {
+                                        <a href="/Admin/MesajOkunmadiIsaretle/@x.ID" class="btn btn-warning btn-sm" title="Okunmadı Olarak İşaretle">
+                                            <i class="fas fa-undo"></i>
+                                        </a>
+                                    }
+
+                                    <a href="/Admin/IletisimSil/@x.ID" class="btn btn-danger btn-sm" onclick="return confirm('Bu mesajı silmek istediğinize emin misiniz?');" title="Sil">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

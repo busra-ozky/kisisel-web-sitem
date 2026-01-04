@@ -1,0 +1,85 @@
+﻿<script type="text/javascript">
+    var js = jQuery.noConflict(true);
+    js(document).ready(function () {
+        js('#myTable').DataTable(
+            {
+                "lengthMenu": [[3, 4, 5, 10, 25, 50], [3, 4, 5, 10, 25, 50]],
+                "pageLength": 4,
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/2.3.6/i18n/tr.json"
+                }
+            }
+        );
+    });
+</script>
+
+@using websitem.Models.Siniflar
+@model List<Kategori>
+
+@{
+    ViewBag.Title = "Kategoriler";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Kategori Yönetimi</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Kategori Listesi</h3>
+            <div class="card-tools">
+                <a href="/Kategori/KategoriEkle" class="btn btn-sm btn-light text-primary">
+                    <i class="fas fa-plus"></i> Yeni Kategori Ekle
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover" id="myTable">
+                <thead>
+                    <tr>
+                        <th style="width: 10%">#</th>
+                        <th>Kategori Adı</th>
+                        <th style="width: 20%">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="3" class="text-center text-muted">Hiç kategori eklenmemiş.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var x in Model)
+                        {
+                            <tr>
+                                <td>@x.KategoriID</td>
+                                <td><b>@x.KategoriAd</b></td>
+                                <td class="text-right" style="white-space:nowrap;">
+                                    <a href="/Kategori/KategoriGetir/@x.KategoriID" class="btn btn-warning btn-sm" title="Düzenle">
+                                        <i class="fas fa-pen"></i> Güncelle
+                                    </a>
+
+                                    <a href="/Kategori/KategoriSil/@x.KategoriID" class="btn btn-danger btn-sm"
+                                       onclick="return confirm('Bu kategoriyi silmek istediğinize emin misiniz?');" title="Sil">
+                                        <i class="fas fa-trash"></i> Sil
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

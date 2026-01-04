@@ -1,0 +1,27 @@
+﻿@using websitem.Models.Siniflar
+@using PagedList
+@using PagedList.Mvc
+@model IPagedList<websitem.Models.Siniflar.Yetenekler>
+
+
+<div class="skills-content skills-animation">
+    <h5>Yetenekler</h5>
+
+    @foreach (var x in Model)
+    {
+        <div class="progress">
+            <span class="skill"><span>@x.Yetenek</span> <i class="val">@x.Derece%</i></span>
+            <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="@x.Derece" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+        </div>
+    }
+
+    <div class="d-flex justify-content-center mt-4">
+        @Html.PagedListPager((IPagedList)Model, _sayfa => Url.Action("Index", new { s = _sayfa }) + "#Hakkimda", new PagedListRenderOptions
+        {
+            LiElementClasses = new List<string> { "page-link" },
+            UlElementClasses = new List<string> { "pagination", "pagination-sm", "m-0" }
+        })
+    </div>
+</div>

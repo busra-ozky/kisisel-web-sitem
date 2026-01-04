@@ -1,0 +1,109 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Giriş | Portfolyo</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <link rel="stylesheet" href="/Template/Admin/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="/Template/Admin/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <link rel="stylesheet" href="/Template/Admin/dist/css/adminlte.min.css">
+</head>
+<body class="hold-transition login-page">
+    <div class="login-box">
+
+        <div class="card card-outline card-primary">
+            <div class="card-header text-center">
+                <a href="#" class="h1"><b>Yönetim</b>Paneli</a>
+            </div>
+            <div class="card-body">
+                <p class="login-box-msg">Oturum açmak için bilgilerinizi giriniz</p>
+                @if (TempData["Basarili"] != null)
+                {
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i> @TempData["Basarili"]
+                    </div>
+                }
+
+                @if (ViewBag.Hata != null)
+                {
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle"></i> @ViewBag.Hata
+                    </div>
+                }
+                <form method="post">
+                    @Html.AntiForgeryToken()
+                    <div class="input-group mb-3">
+                        <input type="text" name="KullaniciAdi" class="form-control" placeholder="Kullanıcı Adı" required>
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-envelope"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <input type="password" name="Sifre" class="form-control" id="txtSifre" placeholder="Şifre" required>
+
+                        <div class="input-group-append">
+                            <button class="btn btn-outline-secondary" type="button" onclick="sifreGosterGizle('txtSifre', 'iconLogin')">
+                                <i class="fas fa-eye" id="iconLogin"></i>
+                            </button>
+
+                            <div class="input-group-text">
+                                <span class="fas fa-lock"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-8">
+                            <div class="icheck-primary">
+                                <input type="checkbox" id="remember" name="BeniHatirla" value="true">
+                                <label for="remember">
+                                    Beni Hatırla
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <button type="submit" class="btn btn-primary btn-block">Giriş Yap</button>
+                        </div>
+                    </div>
+                </form>
+
+                <p class="mb-1">
+                    <a href="/Login/SifremiUnuttum">Şifremi Unuttum</a>
+                </p>
+                <p class="mb-0">
+                    <a href="/Login/KayitOl" class="text-center">Yeni Üyelik Oluştur</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sifreGosterGizle(inputId, iconId) {
+            var input = document.getElementById(inputId);
+            var icon = document.getElementById(iconId);
+
+            if (input.type === "password") {
+                input.type = "text"; // Şifreyi göster
+                icon.classList.remove("fa-eye");
+                icon.classList.add("fa-eye-slash"); // İkonu değiştir (çizik at)
+            } else {
+                input.type = "password"; // Şifreyi gizle
+                icon.classList.remove("fa-eye-slash");
+                icon.classList.add("fa-eye"); // İkonu eski haline getir
+            }
+        }
+    </script>
+
+    <script src="/Template/Admin/plugins/jquery/jquery.min.js"></script>
+    <script src="/Template/Admin/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/Template/Admin/dist/js/adminlte.min.js"></script>
+</body>
+</html>

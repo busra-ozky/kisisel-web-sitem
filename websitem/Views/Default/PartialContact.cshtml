@@ -1,0 +1,149 @@
+﻿@using websitem.Models.Siniflar
+@model List<Anasayfa>
+
+
+<section id="Iletisim" class="contact section">
+
+    <div class="container section-title" data-aos="fade-up">
+        <h2>İletişim</h2>
+        <p>Benimle iletişime geçin</p>
+    </div>
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+
+            <div class="col-lg-5">
+                <div class="info-wrap">
+                    @foreach (var x in Model)
+                    {
+                        <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
+                            <i class="bi bi-geo-alt flex-shrink-0"></i>
+                            <div>
+                                <h3>Adres</h3>
+                                <p>@x.Adres</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+                            <i class="bi bi-telephone flex-shrink-0"></i>
+                            <div>
+                                <h3>Telefon</h3>
+                                <p>@x.Telefon</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+                            <i class="bi bi-envelope flex-shrink-0"></i>
+                            <div>
+                                <h3>Email</h3>
+                                <p>@x.Email</p>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="mt-4 map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d25498.426041253817!2d37.2974916369732!3d36.97869396632006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1531df4a67817647%3A0x446ddfb5902b133a!2sGaziantep%20%C4%B0slam%20Bilim%20ve%20Teknoloji%20%C3%9Cniversitesi!5e0!3m2!1str!2str!4v1765549601926!5m2!1str!2str"
+                                allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <form id="contactForm" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+                    <div class="row gy-4">
+
+                        <div class="col-md-6">
+                            <label for="name-field" class="pb-2">Adınız Soyadınız</label>
+                            <input type="text" name="AdSoyad" id="txtAdSoyadContact" class="form-control" required placeholder="Adınız Soyadınız">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="email-field" class="pb-2">Mail Adresiniz</label>
+                            <input type="email" name="Mail" id="txtMailContact" class="form-control" required placeholder="ornek@email.com">
+                        </div>
+
+                        <div class="col-md-12">
+                            <label for="subject-field" class="pb-2">Konu</label>
+                            <input type="text" name="Konu" id="txtKonuContact" class="form-control" required placeholder="Mesaj Konusu">
+                        </div>
+
+                        <div class="col-md-12">
+                            <label for="message-field" class="pb-2">Mesajınız</label>
+                            <textarea class="form-control" name="Mesaj" id="txtMesajContact" rows="10" required placeholder="Mesajınızı buraya yazınız..."></textarea>
+                        </div>
+
+                        <div class="col-md-12 text-center">
+                            <button type="button" id="btnMesajGonder" class="btn btn-primary rounded-pill px-4 py-2 mt-3">Mesajı Gönder</button>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+
+            <script src="~/Scripts/jquery-3.7.1.js"></script>
+            <script type="text/javascript">
+                $(document).ready(function () {
+                    $("#btnMesajGonder").click(function (event) {
+                        event.preventDefault(); // Her ihtimale karşı default davranışı engelle
+
+                        // 1. Verileri Al
+                        var ad = $("#txtAdSoyadContact").val();
+                        var mail = $("#txtMailContact").val();
+                        var konu = $("#txtKonuContact").val();
+                        var mesaj = $("#txtMesajContact").val();
+
+                        // 2. Boş Alan Kontrolü
+                        if (ad == "" || mail == "" || konu == "" || mesaj == "") {
+                            alert("Lütfen tüm alanları doldurunuz!");
+                            return;
+                        }
+
+                        // 3. GELİŞMİŞ MAIL FORMATI KONTROLÜ (Regex)
+
+                        var mailFormat = /^([\w-\.]+@@([\w-]+\.)+[\w-]{2,4})?$/;
+                        if (!mailFormat.test(mail)) {
+                            alert("Lütfen geçerli bir mail adresi giriniz! (Örn: isim@mail.com)");
+                            return;
+                        }
+
+                        // 4. AJAX İsteği Gönder
+                        $.ajax({
+                            url: '/Default/Iletisim/',
+                            type: 'POST',
+                            dataType: 'json',
+                            data: {
+                                AdSoyad: ad,
+                                Mail: mail,
+                                Konu: konu,
+                                Mesaj: mesaj
+                            },
+                            success: function (response) {
+                                if (response.success) {
+                                    alert(response.message);
+
+                                    // Formu Temizle
+                                    $("#txtAdSoyadContact").val("");
+                                    $("#txtMailContact").val("");
+                                    $("#txtKonuContact").val("");
+                                    $("#txtMesajContact").val("");
+                                } else {
+                                    alert(response.message);
+                                }
+                            },
+                            error: function (xhr, status, error) {
+                                console.error("Hata:", error);
+                                alert("Mesaj gönderilirken bir hata oluştu.");
+                            }
+                        });
+                    });
+                });
+            </script>
+
+        </div>
+
+    </div>
+
+</section>

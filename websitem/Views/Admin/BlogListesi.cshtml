@@ -1,0 +1,77 @@
+﻿<script type="text/javascript">
+    var js = jQuery.noConflict(true);
+    js(document).ready(function () {
+        js('#myTable').DataTable(
+            {
+                "lengthMenu": [[3, 4, 5, 10, 25, 50], [3, 4, 5, 10, 25, 50]],
+                "pageLength": 3,
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/2.3.6/i18n/tr.json"
+                }
+            }
+        );
+    });
+</script>
+
+
+@using websitem.Models.Siniflar
+@model List<websitem.Models.Siniflar.Blog>
+
+@{
+    ViewBag.Title = "BlogListesi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<section class="content-header">
+    <h1>Blog Yazılarım</h1>
+</section>
+
+<section class="content">
+    <div class="card">
+        <div class="card-body p-0">
+            <table id="myTable" class="table table-striped projects">
+                <thead>
+                    <tr>
+                        <th class=" text-center">ID</th>
+                        <th class="text-center">Başlık</th>
+                        <th class="text-center">Tarih</th>
+                        <th class="text-center">Görsel</th>
+                        <th class="text-center">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var x in Model)
+                    {
+                        <tr>
+                            <td>@x.ID</td>
+                            <td>
+                                <a>@x.Baslik</a>
+                            </td>
+                            <td>@x.Tarih.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                <img src="@x.Gorsel" style="width:100px; height:60px; object-fit:cover;" />
+                            </td>
+                            <td class="project-actions text-center">
+                                <div class="btn-group" role="group">
+                                    <a href="/Admin/BlogDetay/@x.ID" class="btn btn-primary btn-sm" title="Detay">
+                                        <i class="fas fa-folder"></i>
+                                    </a>
+                                    <a href="/Admin/BlogGetir/@x.ID" class="btn btn-info btn-sm" title="Düzenle">
+                                        <i class="fas fa-pencil-alt"></i>
+                                    </a>
+                                    <a href="/Admin/BlogSil/@x.ID" class="btn btn-danger btn-sm" title="Sil">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        
+    </div>
+    <br />
+    <a href="/Admin/BlogEkle" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Yeni Blog Yazısı
+    </a>
+</section>

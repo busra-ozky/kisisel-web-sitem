@@ -1,0 +1,23 @@
+﻿@model websitem.Models.Siniflar.Yorumlar
+@{ ViewBag.Title = "Yorum Detayı"; Layout = "~/Views/Shared/_AdminLayout.cshtml"; }
+
+<section class="content-header"><h1>Yorum Detayı</h1></section>
+<section class="content">
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">@Model.KullaniciAdi kişisinden gelen yorum</h3>
+        </div>
+        <div class="card-body">
+            <h5><strong>Blog Başlığı:</strong> @(Model.Blog != null ? Model.Blog.Baslik : "Silinmiş Blog")</h5>
+            <hr />
+            <h5><strong>Mail:</strong> @Model.Mail</h5>
+            <hr />
+            <h4><strong>Yorum:</strong></h4>
+            <p style="font-size:16px;">@Model.Yorum</p>
+        </div>
+        <div class="card-footer">
+            <a href="/Admin/YorumListesi" class="btn btn-secondary">Geri Dön</a>
+        </div>
+    </div>
+</section>
+

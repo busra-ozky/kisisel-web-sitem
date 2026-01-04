@@ -1,0 +1,75 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>Yeni Şifre Belirle</title>
+    <link rel="stylesheet" href="/Template/Admin/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="/Template/Admin/dist/css/adminlte.min.css">
+</head>
+<body class="hold-transition login-page">
+    <div class="login-box">
+        <div class="card card-outline card-warning">
+            <div class="card-header text-center">
+                <a href="#" class="h1"><b>Şifre</b>Yenile</a>
+            </div>
+            <div class="card-body">
+                <p class="login-box-msg">Lütfen yeni şifrenizi giriniz.</p>
+
+                <form method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="input-group mb-3">
+                        <input type="password" name="YeniSifre" id="YeniSifreInput" class="form-control" placeholder="Yeni Şifre" required>
+                        <div class="input-group-append">
+                            <div class="input-group-text" style="cursor:pointer;" onclick="sifreGosterGizle('YeniSifreInput', 'icon1')">
+                                <span class="fas fa-eye" id="icon1"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <input type="password" name="SifreTekrar" id="SifreTekrarInput" class="form-control" placeholder="Yeni Şifre (Tekrar)" required>
+                        <div class="input-group-append">
+                            <div class="input-group-text" style="cursor:pointer;" onclick="sifreGosterGizle('SifreTekrarInput', 'icon2')">
+                                <span class="fas fa-eye" id="icon2"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (ViewBag.Hata != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Hata</div>
+                    }
+
+                    <div class="row">
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-warning btn-block">Şifreyi Güncelle</button>
+                        </div>
+                    </div>
+                </form>
+
+                <script>
+                    function sifreGosterGizle(inputId, iconId) {
+                        var input = document.getElementById(inputId);
+                        var icon = document.getElementById(iconId);
+
+                        if (input.type === "password") {
+                            input.type = "text"; // Şifreyi görünür yap
+                            icon.classList.remove("fa-eye");
+                            icon.classList.remove("fa-lock"); // Eğer kilit ikonu varsa onu da siler
+                            icon.classList.add("fa-eye-slash"); // Üstü çizili göz ikonu
+                        } else {
+                            input.type = "password"; // Şifreyi gizle
+                            icon.classList.remove("fa-eye-slash");
+                            icon.classList.add("fa-eye"); // Normal göz ikonu
+                        }
+                    }
+                </script>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

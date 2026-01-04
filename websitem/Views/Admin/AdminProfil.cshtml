@@ -1,0 +1,118 @@
+﻿@model websitem.Models.Siniflar.Admin
+@{
+    ViewBag.Title = "AdminProfil";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <h1>Profil Ayarları</h1>
+</section>
+
+<section class="content">
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Admin Bilgilerini Düzenle</h3>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" id="ProfilForm">
+             @Html.AntiForgeryToken()
+
+            <div class="card-body">
+                @Html.HiddenFor(x => x.ID)
+
+                <div class="form-group">
+                    <label>Ad Soyad</label>
+                    @Html.TextBoxFor(x => x.AdSoyad, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    <label>E-Mail Adresi (Şifre kurtarma için gerekli)</label>
+                    @Html.TextBoxFor(x => x.Email, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    <label>Kullanıcı Adı</label>
+                    @Html.TextBoxFor(x => x.KullaniciAdi, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    <label>Şifre</label>
+                    @Html.PasswordFor(x => x.Sifre, new { @class = "form-control", value = Model.Sifre })
+                </div>
+
+                <div class="form-group">
+                    <label>Mevcut Profil Resmi</label><br />
+                    <img src="@Model.Gorsel" width="100" class="img-circle" style="border: 2px solid #ddd; padding: 2px;" />
+                </div>
+
+                <div class="form-group">
+                    <label>Resmi Değiştir</label>
+                    <input type="file" name="dosya" class="form-control" accept="image/png, image/jpeg, image/jpg" />
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <button type="button" id="btnGuncelle" class="btn btn-primary">Güncelle</button>
+                <a href="javascript:void(0);" onclick="history.back();" class="btn btn-danger ml-2">Vazgeç</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="/Template/Admin/plugins/jquery/jquery.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        // İlk değerleri alalım
+        var ilkKullaniciAdi = $('#KullaniciAdi').val();
+        var ilkSifre = $('#Sifre').val();
+
+        // Butona tıklanınca (Form submit değil, buton click)
+        $('#btnGuncelle').click(function () {
+
+            var yeniKullaniciAdi = $('#KullaniciAdi').val();
+            var yeniSifre = $('#Sifre').val();
+
+            // Değişiklik var mı?
+            var kritikDegisiklik = (ilkKullaniciAdi !== yeniKullaniciAdi) || (ilkSifre !== yeniSifre);
+
+            if (kritikDegisiklik) {
+                // ŞİFRE DEĞİŞİYORSA BU UYARI ÇIKACAK
+                Swal.fire({
+                    title: 'Dikkat! Tekrar Giriş Gerekli',
+                    text: "Kullanıcı adı veya şifreni değiştirdiğin için sistemden çıkış yapılacak. Onaylıyor musun?",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Evet, Değiştir ve Çıkış Yap',
+                    cancelButtonText: 'Vazgeç'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Sadece EVET derse formu gönder
+                        $('#ProfilForm').submit();
+                    }
+                });
+            } else {
+                // SADECE İSİM/RESİM DEĞİŞİYORSA BU UYARI ÇIKACAK
+                Swal.fire({
+                    title: 'Onaylıyor musun?',
+                    text: "Profil bilgilerin güncellenecek.",
+                    icon: 'info',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Evet, Güncelle',
+                    cancelButtonText: 'İptal'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Sadece EVET derse formu gönder
+                        $('#ProfilForm').submit();
+                    }
+                });
+            }
+        });
+    });
+</script>

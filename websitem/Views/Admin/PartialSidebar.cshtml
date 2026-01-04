@@ -1,0 +1,142 @@
+﻿<aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a href="/Admin/Index" class="brand-link">
+        <img src="/Template/Admin/dist/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
+        <span class="brand-text font-weight-light">Yönetim Paneli </span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <!-- Sidebar user panel (optional) -->
+        <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+            <div class="image">
+                @{
+                    // Veritabanına anlık bağlanıp ilk adminin resmini çekiyoruz
+                    websitem.Models.Siniflar.Context db = new websitem.Models.Siniflar.Context();
+                    var adminResim = db.Admins.Select(x => x.Gorsel).FirstOrDefault();
+                    // Eğer resim yoksa varsayılan bir resim koyalım
+                    if (string.IsNullOrEmpty(adminResim)) { adminResim = "/Template/Admin/dist/img/user2-160x160.jpg"; }
+                }
+                <img src="@adminResim" class="img-circle elevation-2" alt="Admin Resmi" style="width:35px; height:35px; object-fit:cover;">
+            </div>
+            <div class="info" style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+                @{
+                    websitem.Models.Siniflar.Context db2 = new websitem.Models.Siniflar.Context();
+                    string kadi = Session["KullaniciAdi"] as string;
+                    var adminAdi = "";
+
+                    if (!string.IsNullOrEmpty(kadi))
+                    {
+                        var admin = db2.Admins.FirstOrDefault(x => x.KullaniciAdi == kadi);
+                        if (admin != null) { adminAdi = admin.AdSoyad; }
+                    }
+                    else
+                    {
+                        adminAdi = db2.Admins.Select(x => x.AdSoyad).FirstOrDefault();
+                    }
+                }
+
+                <span class="d-block" style="color:white; font-weight:bold; margin-right:10px;">@adminAdi</span>
+
+                <a href="/Admin/AdminProfil" title="Profili Düzenle" style="color:#c2c7d0; transition: color 0.3s;">
+                    <i class="fas fa-pen" style="font-size: 14px;"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- SidebarSearch Form -->
+        <div class="form-inline">
+            <div class="input-group" data-widget="sidebar-search">
+                <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
+                <div class="input-group-append">
+                    <button class="btn btn-sidebar">
+                        <i class="fas fa-search fa-fw"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Menu -->
+        <nav class="mt-2">
+            <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                <li class="nav-item">
+                    <a href="/Admin/Index" class="nav-link">
+                        <i class="nav-icon fas fa-tachometer-alt"></i>
+                        <p>Dashboard (Özet)</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/Admin/Hakkimda" class="nav-link">
+                        <i class="nav-icon fas fa-user"></i>
+                        <p>Hakkımda</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/Admin/YetenekListesi" class="nav-link">
+                        <i class="nav-icon fas fa-code"></i>
+                        <p>Yeteneklerim</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/Admin/PortfolyoListesi" class="nav-link">
+                        <i class="nav-icon fas fa-briefcase"></i>
+                        <p>Portfolyo / Projeler</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/Kategori/Index" class="nav-link">
+                        <i class="nav-icon fas fa-list"></i>
+                        <p>Kategoriler</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/Admin/BlogListesi" class="nav-link">
+                        <i class="nav-icon fas fa-pen-nib"></i>
+                        <p>Blog Yazılarım</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/Admin/YorumListesi" class="nav-link">
+                        <i class="nav-icon fas fa-comments"></i>
+                        <p>
+                            Gelen Yorumlar
+                            <span class="badge badge-danger right">@ViewBag.YorumSayisi</span>
+                        </p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/Admin/IletisimListesi" class="nav-link">
+                        <i class="nav-icon fas fa-envelope"></i>
+                        <p>
+                            İletişim / Mesajlar
+                            <span class="badge badge-warning right">@ViewBag.MesajSayisi</span>
+                        </p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/Default/Index" target="_blank" class="nav-link">
+                        <i class="nav-icon fas fa-globe"></i>
+                        <p>Siteye Git</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/Login/LogOut" class="nav-link">
+                        <i class="nav-icon fas fa-sign-out-alt"></i>
+                        <p>Çıkış Yap</p>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+</aside>

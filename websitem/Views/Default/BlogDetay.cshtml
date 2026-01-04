@@ -1,0 +1,164 @@
+﻿@using websitem.Models.Siniflar
+@model Blog
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>@Model.Baslik</title>
+    <link href="/Tema/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/Tema/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="/Tema/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="/Tema/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link href="/Tema/assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="portfolio-details-page">
+
+    @Html.Action("PartialNavbar", "Default")
+
+    <main class="main">
+
+        <div class="page-title" style="background-color: #f9f9f9; padding-top: 120px; padding-bottom: 40px;">
+            <div class="container d-lg-flex justify-content-between align-items-center">
+                <h1 class="mb-2 mb-lg-0" style="color: #1e1e1e; font-weight: 700;">Blog Detayı</h1>
+                <nav class="breadcrumbs">
+                    <ol>
+                        <li><a href="/Default/Index#blog" style="color: #0078ff;">Ana Sayfa</a></li>
+                        <li class="current" style="color: #6c757d;">@Model.Baslik</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
+        <section id="portfolio-details" class="portfolio-details section">
+            <div class="container" data-aos="fade-up" data-aos-delay="100">
+                <div class="row gy-4">
+
+                    <div class="col-lg-8">
+                        <div class="portfolio-details-slider swiper init-swiper">
+                            <div class="swiper-wrapper align-items-center">
+                                <div class="swiper-slide">
+                                    <img src="@Model.Gorsel" alt="">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5">
+                            @Html.Action("PartialCommentList", "Default", new { id = Model.ID })
+                        </div>
+                        
+
+                        <div class="reply-form">
+                            <h4>Yorum Yap</h4>
+                            <p>E-posta hesabınız yayımlanmayacak. Gerekli alanlar * ile işaretlenmişlerdir</p>
+
+                            <form id="commentForm">
+                                <div class="row">
+                                    <div class="col-md-6 form-group">
+                                        <input name="adsoyad" type="text" id="txtYorumAdSoyad" class="form-control" placeholder="Adınız Soyadınız *" required>
+                                    </div>
+                                    <div class="col-md-6 form-group">
+                                        <input name="mail" type="email" id="txtYorumMail" class="form-control" placeholder="E-Posta Adresiniz *" required>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col form-group">
+                                        <textarea name="yorum" id="txtYorumIcerik" class="form-control" placeholder="Yorumunuz *" required></textarea>
+                                    </div>
+                                </div>
+
+                                <button type="button" id="btnYorumGonder" class="btn btn-primary">Yorumu Gönder</button>
+                            </form>
+                        </div>
+                        
+                        <script src="~/Scripts/jquery-3.7.1.js"></script>
+                        <script type="text/javascript">
+                            $(document).ready(function () {
+                                $("#btnYorumGonder").click(function (event) {
+                                    event.preventDefault();
+
+                                    // Verileri Al
+                                    var ad = $("#txtYorumAdSoyad").val();
+                                    var mail = $("#txtYorumMail").val();
+                                    var icerik = $("#txtYorumIcerik").val();
+                                    var blogId = @Model.ID;
+
+                                    // 1. Boş Alan Kontrolü
+                                    if (ad == "" || mail == "" || icerik == "") {
+                                        alert("Lütfen tüm alanları doldurunuz!");
+                                        return;
+                                    }
+
+                                    // 2. MAIL FORMAT KONTROLÜ (Regex)
+                                    var mailFormat = /^([\w-\.]+@@([\w-]+\.)+[\w-]{2,4})?$/;
+
+                                    if (!mailFormat.test(mail)) {
+                                        alert("Lütfen geçerli bir mail adresi giriniz! (Örn: isim@mail.com)");
+                                        return;
+                                    }
+
+                                    // 3. AJAX İsteği
+                                    $.ajax({
+                                        url: '/Default/YorumYap/',
+                                        type: 'POST',
+                                        dataType: 'json',
+                                        data: {
+                                            adsoyad: ad,
+                                            mail: mail,
+                                            yorum: icerik,
+                                            blogid: blogId
+                                        },
+                                        success: function (response) {
+                                            if (response.success) {
+                                                alert(response.message);
+
+                                                // Başarılıysa kutuları temizle
+                                                $("#txtYorumAdSoyad").val("");
+                                                $("#txtYorumMail").val("");
+                                                $("#txtYorumIcerik").val("");
+                                            } else {
+                                                alert(response.message);
+                                            }
+                                        },
+                                        error: function (xhr, status, error) {
+                                            console.error("Hata:", error);
+                                            alert("Yorum gönderilirken bir hata oluştu.");
+                                        }
+                                    });
+                                });
+                            });
+                        </script>
+
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="portfolio-info">
+                            <ul>
+                                <li><strong>Tarih:</strong> @Model.Tarih.ToString("dd MMMM yyyy")</li>
+                            </ul>
+                        </div>
+                        <div class="portfolio-description">
+                            <h2>@Model.Baslik</h2>
+                            <p>@Html.Raw(Model.Icerik)</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/Tema/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/Tema/assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="/Tema/assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="/Tema/assets/js/main.js"></script>
+
+</body>
+</html>

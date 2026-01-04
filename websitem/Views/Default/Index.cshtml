@@ -1,0 +1,230 @@
+﻿@using websitem.Models.Siniflar
+@model List<Anasayfa>
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Index - DevFolio Bootstrap Template</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+    <!-- Favicons -->
+    <link href="/Tema/assets/img/favicon.png" rel="icon">
+    <link href="/Tema/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="/Tema/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/Tema/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="/Tema/assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="/Tema/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="/Tema/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+    <!-- Main CSS File -->
+    <link href="/Tema/assets/css/main.css" rel="stylesheet">
+
+    <!-- =======================================================
+    * Template Name: DevFolio
+    * Template URL: https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/
+    * Updated: Aug 07 2024 with Bootstrap v5.3.3
+    * Author: BootstrapMade.com
+    * License: https://bootstrapmade.com/license/
+    ======================================================== -->
+</head>
+
+<body class="index-page">
+        @Html.Action("PartialNavbar", "Default")
+        <main class="main">
+
+            <!-- Hero Section -->
+            @foreach (var x in Model)
+            {
+                <section id="Profil" class="hero section dark-background">
+
+                    <img src="@x.Gorsel" alt="" data-aos="fade-in">
+
+                    <div class="container d-flex flex-column align-items-center justify-content-center text-center" data-aos="fade-up" data-aos-delay="100">
+                        <h2>@x.Isim</h2>
+                        <p><span class="typed" data-typed-items="@(string.IsNullOrEmpty(x.Unvan) ? "Yazılım Geliştirici, Mühendis, Freelancer" : x.Unvan)"></span></p>
+                    </div>
+
+                </section>
+            }
+            <!-- /Hero Section -->
+            <!-- About Section -->
+            @foreach (var x in Model)
+            {
+                <section id="Hakkimda" class="about section">
+
+                    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+                        <div class="row gy-4">
+                            <div class="col-md-6">
+
+                                <div class="row justify-content-between gy-4">
+                                    <div class="col-lg-5">
+                                        <img src="@x.Gorsel" class="img-fluid" alt="@x.Isim">
+                                    </div>
+                                    <div class="col-lg-7 about-info">
+                                        <p><strong>İsim: </strong> <span>@x.Isim</span></p>
+                                        <p><strong>Unvan: </strong> <span>@x.Unvan</span></p>
+                                        <p><strong>Email: </strong> <span>@x.Email</span></p>
+                                        <p><strong>Telefon: </strong> <span>@x.Telefon</span></p>
+                                        <p><strong>Websitesi: </strong> <span>@x.Iletisim</span></p>
+                                    </div>
+                                </div>
+                                <br />
+                                @Html.Action("PartialSkills", "Default", new { s = ViewBag.SkillsPage })
+
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="about-me">
+                                    <h4>Hakkımda</h4>
+
+                                    <p>
+                                        @Html.Raw(x.Aciklama)
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+            }
+            <!-- /About Section -->
+            <!-- Portfolio Section -->
+            @Html.Action("PartialPortfolio", "Default", new { p = ViewBag.PortfolioPage })
+            <!-- /Portfolio Section -->
+            <!-- Stats Section -->
+            <section id="Ozet" class="stats section accent-background">
+
+                <img src="/Tema/assets/img/stats-bg.jpg" alt="" data-aos="fade-in">
+
+                <div class="container position-relative" data-aos="fade-up" data-aos-delay="100">
+
+                    <div class="row gy-4">
+
+                        <div class="col-lg-3 col-md-6">
+                            <div class="stats-item text-center w-100 h-100">
+                                <span data-purecounter-start="0" data-purecounter-end="@ViewBag.BlogSayisi" data-purecounter-duration="0" class="purecounter">232</span>
+                                <p>Blog Yazıları</p>
+                            </div>
+                        </div><!-- End Stats Item -->
+
+                        <div class="col-lg-3 col-md-6">
+                            <div class="stats-item text-center w-100 h-100">
+                                <span data-purecounter-start="0" data-purecounter-end="@ViewBag.YorumSayisi" data-purecounter-duration="0" class="purecounter">521</span>
+                                <p>Yorum Sayısı</p>
+                            </div>
+                        </div><!-- End Stats Item -->
+
+                        <div class="col-lg-3 col-md-6">
+                            <div class="stats-item text-center w-100 h-100">
+                                <span data-purecounter-start="0" data-purecounter-end="@ViewBag.ProjeSayisi" data-purecounter-duration="0" class="purecounter">1453</span>
+                                <p>Projelerim</p>
+                            </div>
+                        </div><!-- End Stats Item -->
+
+                        <div class="col-lg-3 col-md-6">
+                            <div class="stats-item text-center w-100 h-100">
+                                <span data-purecounter-start="0" data-purecounter-end="@ViewBag.YetenekSayisi" data-purecounter-duration="0" class="purecounter">32</span>
+                                <p>Yetenekler</p>
+                            </div>
+                        </div><!-- End Stats Item -->
+
+                    </div>
+
+                </div>
+
+            </section><!-- /Stats Section -->
+            <!-- Blog Section -->
+            @Html.Action("PartialBlog", "Default", new { b = ViewBag.BlogPage })
+            <!-- /Blog Section -->
+            <!-- Testimonials Section -->
+            @Html.Action("PartialCommentList", "Default", new { y = ViewBag.CommentPage })
+            <!-- /Testimonials Section -->
+            <!-- Contact Section -->
+            @Html.Action("PartialContact", "Default")
+            <!-- /Contact Section -->
+
+        </main>
+
+        <footer id="footer" class="footer accent-background">
+            <div class="container">
+                <div class="copyright text-center ">
+                    @{
+                        var bilgiler = Model.FirstOrDefault(); // Listenin ilk elemanını al
+                    }
+                    <p>
+                        &copy; @DateTime.Now.Year
+                        <strong>@bilgiler.Isim & @bilgiler.Unvan</strong>
+                        <span>Tüm Hakları Saklıdır.</span>
+                    </p>
+                </div>
+
+                <div class="social-links d-flex justify-content-center">
+                    <a href="https://github.com/busra-ozky" target="_blank" title="Github Hesabım">
+                    <i class="bi bi-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/b%C3%BC%C5%9Fra-%C3%B6zkaya-956a5327a/" target="_blank" title="LinkedIn Profilim">
+                    <i class="bi bi-linkedin"></i>
+                    </a>
+
+                    <a href="https://instagram.com/busraa_ozky" target="_blank" title="İnstagram Profilim">
+                    <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="mailto:@bilgiler.Email" title="Mail Adresim">
+                    <i class="bi bi-envelope"></i>
+                    </a>
+
+                    <a href="https://sosyal.teknofest.app/busra_ozky" target="_blank" title="NSosyal Profilim">
+                        <i class="bi bi-rocket-takeoff-fill"></i>
+                    </a>
+                </div>
+
+                <div class="credits">
+                    @{
+                        var bilgi = Model.FirstOrDefault(); // Listenin ilk elemanını al
+                    }
+                    Designed by @bilgi.Isim
+                </div>
+            </div>
+        </footer>
+
+        <!-- Scroll Top -->
+        <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+        <!-- Preloader -->
+        <div id="preloader"></div>
+
+        <!-- Vendor JS Files -->
+        <script src="/Tema/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="/Tema/assets/vendor/php-email-form/validate.js"></script>
+        <script src="/Tema/assets/vendor/aos/aos.js"></script>
+        <script src="/Tema/assets/vendor/typed.js/typed.umd.js"></script>
+        <script src="/Tema/assets/vendor/waypoints/noframework.waypoints.js"></script>
+        <script src="/Tema/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+        <script src="/Tema/assets/vendor/glightbox/js/glightbox.min.js"></script>
+        <script src="/Tema/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+        <script src="/Tema/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+        <script src="/Tema/assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+        <!-- Main JS File -->
+        <script src="/Tema/assets/js/main.js"></script>
+</body>
+
+</html>

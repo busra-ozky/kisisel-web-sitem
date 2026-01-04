@@ -1,0 +1,39 @@
+﻿@{
+    ViewBag.Title = "Yetenek Getir";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@model websitem.Models.Siniflar.Yetenekler
+<div class="wrapper">
+    <div class="content-wrapper" style="margin-left:0; padding:20px;">
+        <div class="card card-warning">
+            <div class="card-header">
+                <h3 class="card-title">Yetenek Güncelleme Paneli</h3>
+            </div>
+
+            @using (Html.BeginForm("YetenekGuncelle", "Admin", FormMethod.Post))
+            {
+                <div class="card-body">
+
+                    @Html.HiddenFor(x => x.ID)
+
+                    <div class="form-group">
+                        <label>Yetenek Adı</label>
+                        @Html.TextBoxFor(x => x.Yetenek, new { @class = "form-control" })
+                    </div>
+
+                    <div class="form-group">
+                        <label>Derece</label>
+                        @Html.TextBoxFor(x => x.Derece, new { @class = "form-control" })
+                    </div>
+
+                </div>
+
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-warning">Güncelle</button>
+                    <a href="javascript:void(0);" onclick="history.back();" class="btn btn-danger ml-2">Vazgeç</a>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

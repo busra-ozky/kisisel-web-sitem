@@ -1,0 +1,86 @@
+﻿<script type="text/javascript">
+    var js = jQuery.noConflict(true);
+    js(document).ready(function () {
+        js('#myTable').DataTable(
+            {
+                "lengthMenu": [[3, 4, 5, 10, 25, 50], [3, 4, 5, 10, 25, 50]],
+                "pageLength": 10,
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/2.3.6/i18n/tr.json"
+                }
+            }
+        );
+    });
+</script>
+
+@using websitem.Models.Siniflar
+@model List<websitem.Models.Siniflar.Yetenekler>
+
+@{
+    ViewBag.Title = "YetenekListesi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Yeteneklerim</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Yetenek Listesi Tablosu</h3>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped" id="myTable">
+                <thead>
+                    <tr>
+                        <th style="width: 10px">#</th>
+                        <th>Yetenek</th>
+                        <th>Derece</th>
+                        <th style="width: 40px">Oran</th>
+                        <th>Sil</th>
+                        <th>Güncelle</th>
+                    </tr>
+                    @*<tr>
+                            <th>#</th>
+                            <th>Yetenek</th>
+                            <th>Derece</th>
+                            <th>Oran</th>
+                            <th>Sil</th>
+                            <th>Güncelle</th>
+                        </tr>*@
+                </thead>
+                <tbody>
+                    @foreach (var x in Model)
+                    {
+                        <tr>
+                            <td>@x.ID</td>
+                            <td>@x.Yetenek</td>
+                            <td>
+                                <div class="progress progress-xs">
+                                    <div class="progress-bar progress-bar-danger" style="width: @x.Derece%"></div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-danger">@x.Derece%</span></td>
+                            <td>
+                                <a href="/Admin/YetenekSil/@x.ID" class="btn btn-danger btn-sm">Sil</a>
+                            </td>
+                            <td>
+                                <a href="/Admin/YetenekGetir/@x.ID" class="btn btn-warning btn-sm">Güncelle</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+    <br />
+    <a href="/Admin/YetenekEkle" class="btn btn-primary">Yeni Yetenek Ekle</a>
+</section>

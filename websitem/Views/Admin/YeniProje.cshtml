@@ -1,0 +1,102 @@
+﻿@{
+    ViewBag.Title = "YeniProje";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        CKEDITOR.config.versionCheck = false;
+        CKEDITOR.replace('editor');
+    });
+</script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+<section class="content-header">
+    <h1>Yeni Proje Girişi</h1>
+</section>
+
+<section class="content">
+    <div class="card card-primary">
+        <div class="card-header">
+            <h3 class="card-title">Proje Detayları</h3>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+            <div class="card-body">
+
+                <div class="form-group">
+                    <label>Proje Başlığı</label>
+                    <input type="text" name="ProjeAdi" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Proje Kapak Görseli (Jpg, Png)</label>
+                    <input type="file" name="resimDosyasi" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Proje Dosyası (Zip, Pdf, Ipynb, Rar)</label>
+                    <input type="file" name="projeDosyasi" class="form-control" />
+                    <small style="color:gray;">İsterseniz boş bırakabilirsiniz.</small>
+                </div>
+
+                <br />
+             
+                <div class="form-group">
+                    <label style="font-weight:bold;">Proje Kategorileri</label>
+                    <div class="row">
+                        @{
+                            // Controller'dan gelen listeyi alıyoruz
+                            var katListesi = ViewBag.Kategoriler as List<websitem.Models.Siniflar.Kategori>;
+                        }
+
+                        @if (katListesi != null)
+                        {
+                            foreach (var k in katListesi)
+                            {
+                                <div class="col-md-3">
+                                    <div class="icheck-primary d-inline">
+                                        <input type="checkbox" id="cat_@k.KategoriID" name="SecilenKategoriler" value="@k.KategoriAd">
+                                        <label for="cat_@k.KategoriID">@k.KategoriAd</label>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <p class="text-danger">Henüz hiç kategori eklenmemiş. Önce kategori ekleyin.</p>
+                        }
+                    </div>
+                    <small class="text-muted">* Listede olmayan bir kategori için "Kategoriler" sayfasına gidip ekleme yapmalısın.</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Proje Linki (Github vb.)</label>
+                    <input type="text" name="Link" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Açıklama</label>
+                    <textarea name="Aciklama" class="form-control" rows="4" , id="editor"></textarea>
+                </div>
+
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+                <a href="javascript:void(0);" onclick="history.back();" class="btn btn-danger ml-2">Vazgeç</a>
+
+            </div>
+        </form>
+    </div>
+</section>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('.js-example-basic-multiple').select2({
+            placeholder: "Kategorileri seçmek için tıklayın",
+            allowClear: true,
+            closeOnSelect: false // Seçim yapınca kapanmasın, kolayca birden fazla seçilsin
+        });
+    });</script>

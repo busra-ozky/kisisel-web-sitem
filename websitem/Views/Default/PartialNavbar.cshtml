@@ -1,0 +1,27 @@
+﻿@using websitem.Models.Siniflar
+@model List<Anasayfa>
+<header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+        <a href="/Default/Index" class="logo d-flex align-items-center">
+            @foreach (var x in Model)
+            {
+                <h1 class="sitename">@x.Isim</h1>
+            }
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+            <ul>
+                <li><a href="/Default/Index#Profil" class="active">Ana Sayfa</a></li>
+                <li><a href="/Default/Index#Hakkimda">Hakkımda</a></li>
+                <li><a href="/Default/Index#Projelerim">Projelerim</a></li>
+                <li><a href="/Default/Index#Ozet">Özet</a></li>
+                <li><a href="/Default/Index#Blog">Blog</a></li>
+                <li><a href="/Default/Index#Yorumlar">Yorumlar</a></li>
+                <li><a href="/Default/Index#Iletisim">İletişim</a></li>
+            </ul>
+            <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+    </div>
+</header>

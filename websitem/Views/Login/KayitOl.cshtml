@@ -1,0 +1,103 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>Yeni Kayıt | AdminPanel</title>
+    <link rel="stylesheet" href="/Template/Admin/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="/Template/Admin/dist/css/adminlte.min.css">
+</head>
+<body class="hold-transition register-page">
+    <div class="register-box">
+        <div class="card card-outline card-primary">
+            <div class="card-header text-center">
+                <a href="#" class="h1"><b>Admin</b>Kayıt</a>
+            </div>
+            <div class="card-body">
+                <p class="login-box-msg">Yeni admin üyeliği oluştur</p>
+
+                <form method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="input-group mb-3">
+                        <input type="text" name="AdSoyad" class="form-control" placeholder="Ad Soyad" required> <div class="input-group-append"><div class="input-group-text"><span class="fas fa-user"></span></div></div>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <input type="text" name="KullaniciAdi" class="form-control" placeholder="Kullanıcı Adı" required>
+                        <div class="input-group-append"><div class="input-group-text"><span class="fas fa-envelope"></span></div></div>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <input type="email" name="Email" class="form-control" placeholder="Email Adresi" required>
+                        <div class="input-group-append"><div class="input-group-text"><span class="fas fa-at"></span></div></div>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <input type="password" name="Sifre" id="txtSifre" class="form-control" placeholder="Şifre" required>
+                        <div class="input-group-append">
+                            <div class="input-group-text" style="cursor:pointer;" onclick="sifreGosterGizle('txtSifre', 'iconSifre')">
+                                <span class="fas fa-eye" id="iconSifre"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <input type="password" name="SifreTekrar" id="txtSifreTekrar" class="form-control" placeholder="Şifre Tekrar" required>
+                        <div class="input-group-append">
+                            <div class="input-group-text" style="cursor:pointer;" onclick="sifreGosterGizle('txtSifreTekrar', 'iconSifreTekrar')">
+                                <span class="fas fa-eye" id="iconSifreTekrar"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <script>
+                        function sifreGosterGizle(inputId, iconId) {
+                            var input = document.getElementById(inputId);
+                            var icon = document.getElementById(iconId);
+
+                            if (input.type === "password") {
+                                input.type = "text"; // Şifreyi göster
+                                icon.classList.remove("fa-eye");
+                                icon.classList.add("fa-eye-slash"); // İkonu değiştir
+                            } else {
+                                input.type = "password"; // Şifreyi gizle
+                                icon.classList.remove("fa-eye-slash");
+                                icon.classList.add("fa-eye");
+                            }
+                        }
+                    </script>
+
+                    @if (ViewBag.Hata != null)
+                    {
+                        <div class="alert alert-danger text-center">
+                            <span>@ViewBag.Hata</span>
+
+                            @if (ViewBag.ButonGoster == true)
+                            {
+                                <div class="mt-2">
+                                    <a href="/Login/SifremiUnuttum" class="btn btn-outline-light btn-sm">
+                                        <i class="fas fa-key"></i> Şifremi Sıfırla
+                                    </a>
+                                </div>
+                            }
+
+                        </div>
+                    }
+
+                    <div class="row">
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary btn-block">Kayıt Ol</button>
+                        </div>
+                    </div>
+                </form>
+
+                <a href="/Login/Index" class="text-center">Zaten üyeliğim var</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+﻿@model websitem.Models.Siniflar.Portfolyo
+@{
+    ViewBag.Title = "PortfolyoGetir";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    string[] mevcutKategoriler = Model.Kategori != null
+                                 ? Model.Kategori.Split(new[] { ", " }, StringSplitOptions.None)
+                                 : new string[] { };
+}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        CKEDITOR.config.versionCheck = false;
+        CKEDITOR.replace('editor');
+    });
+</script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('.js-example-basic-multiple').select2({
+            placeholder: "Kategorileri düzenlemek için tıklayın",
+            allowClear: true,
+            closeOnSelect: false
+        });
+    });</script>
+
+<section class="content-header">
+    <h1>Proje Güncelleme</h1>
+</section>
+
+<section class="content">
+    <div class="card card-warning">
+        <div class="card-header">
+            <h3 class="card-title">Proje Detaylarını Düzenle</h3>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" action="/Admin/PortfolyoGuncelle">
+            <div class="card-body">
+
+                @Html.HiddenFor(x => x.ID)
+                @Html.HiddenFor(x => x.Gorsel)
+                @Html.HiddenFor(x => x.ProjeDosyasi)
+
+                <div class="form-group">
+                    <label>Proje Başlığı</label>
+                    @Html.TextBoxFor(x => x.ProjeAdi, new { @class = "form-control" })
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>Mevcut Görsel</label><br />
+                        @*<img src="@Model.Gorsel" width="100" />*@
+                        <img src="@Model.Gorsel" width="120" class="img-thumbnail" />
+                    </div>
+                    <div class="col-md-6">
+                        <label>Görseli Değiştir (İsterseniz Seçin)</label>
+                        <input type="file" name="resimDosyasi" class="form-control" />
+                    </div>
+                </div>
+                <br />
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <label>Mevcut Dosya</label><br />
+                        <span>@Model.ProjeDosyasi</span>
+                    </div>
+                    <div class="col-md-6">
+                        <label>Projeyi Değiştir (İsterseniz Seçin)</label>
+                        <input type="file" name="projeDosyasi" class="form-control" />
+                    </div>
+                </div>
+                <br />
+
+                <br />
+
+                @{
+                    // 1. Projenin eski kategorilerini ayırıyoruz
+                    string[] seciliOlanlar = Model.Kategori != null ? Model.Kategori.Split(',') : new string[0];
+                    for (int i = 0; i < seciliOlanlar.Length; i++) { seciliOlanlar[i] = seciliOlanlar[i].Trim(); }
+
+                    // 2. Tüm kategori listesini çekiyoruz
+                    var tumKategoriler = ViewBag.Kategoriler as List<websitem.Models.Siniflar.Kategori>;
+                }
+
+                <div class="form-group">
+                    <label style="font-weight:bold;">Kategorileri Güncelle</label>
+                    <div class="row">
+
+                        @if (tumKategoriler != null)
+                        {
+                            foreach (var k in tumKategoriler)
+                            {
+                                // Eğer bu kategori, projenin eski kategorileri içinde varsa "checked" olsun
+                                bool seciliMi = seciliOlanlar.Contains(k.KategoriAd);
+
+                                <div class="col-md-3">
+                                    <div class="icheck-primary d-inline">
+                                        <input type="checkbox" id="edit_@k.KategoriID" name="SecilenKategoriler" value="@k.KategoriAd"
+                                               @(seciliMi ? "checked" : "")>
+                                        <label for="edit_@k.KategoriID">@k.KategoriAd</label>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Proje Linki</label>
+                    @Html.TextBoxFor(x => x.Link, new { @class = "form-control" })
+                </div>
+
+                <div class="form-group">
+                    <label>Açıklama</label>
+                    @Html.TextAreaFor(x => x.Aciklama, 5, 30, new { @class = "form-control", @id = "editor" })
+                </div>
+
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-warning">Güncelle</button>
+                <a href="javascript:void(0);" onclick="history.back();" class="btn btn-danger ml-2">Vazgeç</a>
+            </div>
+        </form>
+    </div>
+</section>
+

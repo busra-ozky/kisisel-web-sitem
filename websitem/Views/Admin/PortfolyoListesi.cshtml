@@ -1,0 +1,75 @@
+﻿<script type="text/javascript">
+    var js = jQuery.noConflict(true);
+    js(document).ready(function () {
+        js('#myTable').DataTable(
+            {
+                "lengthMenu": [[3, 4, 5, 10, 25, 50], [3, 4, 5, 10, 25, 50]],
+                "pageLength": 3,
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/2.3.6/i18n/tr.json"
+                }
+            }
+        );
+    });
+</script>
+
+@using websitem.Models.Siniflar
+@model List<websitem.Models.Siniflar.Portfolyo>
+
+@{
+    ViewBag.Title = "PortfolyoListesi";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="content-header">
+    <h1>Projelerim / Portfolyo</h1>
+</section>
+
+<section class="content">
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-striped" id="myTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Proje Adı</th>
+                        <th>Görsel</th>
+                        <th>Link</th>
+                        <th>Dosya</th>
+                        <th>Sil</th>
+                        <th>Güncelle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var x in Model)
+                    {
+                        <tr>
+                            <td>@x.ID</td>
+                            <td>@x.ProjeAdi</td>
+                            <td>
+                                <img src="@x.Gorsel" style="width:100px; height:60px; object-fit:cover;" />
+                            </td>
+                            <td><a href="@x.Link" target="_blank" class="btn btn-sm btn-info">Siteye Git</a></td>
+                            <td>
+                                @if (x.ProjeDosyasi != null)
+                                {
+                                    <a href="@x.ProjeDosyasi" class="btn btn-sm btn-secondary" download>
+                                        <i class="fas fa-download"></i> İndir
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span style="color:red;">Dosya Yok</span>
+                                }
+                            </td>
+                            <td><a href="/Admin/PortfolyoSil/@x.ID" class="btn btn-danger btn-sm">Sil</a></td>
+                            <td><a href="/Admin/PortfolyoGetir/@x.ID" class="btn btn-warning btn-sm">Güncelle</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <br />
+    <a href="/Admin/YeniProje" class="btn btn-primary">Yeni Proje Ekle</a>
+</section>

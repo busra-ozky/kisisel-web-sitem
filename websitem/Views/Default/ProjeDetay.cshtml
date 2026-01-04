@@ -1,0 +1,102 @@
+﻿@using websitem.Models.Siniflar
+@model Portfolyo
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <title>@Model.ProjeAdi</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <link href="/Tema/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/Tema/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="/Tema/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="/Tema/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link href="/Tema/assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="portfolio-details-page">
+
+    @Html.Action("PartialNavbar", "Default")
+
+    <main class="main">
+
+        <div class="page-title" style="background-color: #f9f9f9; padding-top: 120px; padding-bottom: 40px;">
+            <div class="container d-lg-flex justify-content-between align-items-center">
+                <h1 class="mb-2 mb-lg-0" style="color: #1e1e1e; font-weight: 700;">Proje Detayları</h1>
+
+                <nav class="breadcrumbs">
+                    <ol>
+                        <li><a href="/Default/Index#portfolio" style="color: #0078ff;">Ana Sayfa</a></li>
+                        <li class="current" style="color: #6c757d;">@Model.ProjeAdi</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
+        <section id="portfolio-details" class="portfolio-details section">
+            <div class="container" data-aos="fade-up" data-aos-delay="100">
+                <div class="row gy-4">
+
+                    <div class="col-lg-8">
+                        <div class="portfolio-details-slider swiper init-swiper">
+                            <script type="application/json" class="swiper-config">
+                                {
+                                  "loop": true,
+                                  "speed": 600,
+                                  "autoplay": { "delay": 5000 },
+                                  "slidesPerView": "auto",
+                                  "pagination": { "el": ".swiper-pagination", "type": "bullets", "clickable": true }
+                                }
+                            </script>
+                            <div class="swiper-wrapper align-items-center">
+                                <div class="swiper-slide">
+                                    <img src="@Model.Gorsel" alt="@Model.ProjeAdi">
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                            <h3>Proje Bilgisi</h3>
+                            <ul>
+                                <li><strong>Kategori:</strong> @Model.Kategori</li>
+                                <li><strong>Tarih:</strong> @DateTime.Now.ToString("dd MMMM yyyy")</li>
+                                <li><a href="@Model.Link" class="btn-visit align-self-start" target="_blank">Projeye Git</a></li>
+                                <li>
+                                    @if (Model.ProjeDosyasi != null)
+                                    {
+                                        <a href="@Model.ProjeDosyasi" class="btn-visit align-self-start" target="_blank">Dosyayı İndir</a>
+                                    }
+                                    else
+                                    {
+                                        <span style="color:red;">Dosya Yok</span>
+                                    }
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                            <h2>@Model.ProjeAdi Hakkında</h2>
+                            <p>@Html.Raw(Model.Aciklama)</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="/Tema/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/Tema/assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="/Tema/assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="/Tema/assets/js/main.js"></script>
+
+</body>
+</html>
